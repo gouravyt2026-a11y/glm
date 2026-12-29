@@ -1,0 +1,14 @@
+{
+  "name": "Relay • ZCode desktop",
+  "build": {"dockerfile": "Dockerfile"},
+  "remoteUser": "vscode",
+  "hostRequirements": {"cpus": 2},
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": {"label": "Private ZCode desktop", "onAutoForward": "notify"},
+    "5901": {"onAutoForward": "ignore"}
+  },
+  "otherPortsAttributes": {"onAutoForward": "ignore"},
+  "postStartCommand": "bash .devcontainer/desktop.sh start",
+  "postAttachCommand": "bash .devcontainer/desktop.sh status"
+}
